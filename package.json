@@ -1,0 +1,28 @@
+{
+  "name": "daymoor-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Marketing sites for Daymoor Freight: www, careers, newsroom and trust.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@tailwindcss/vite": "^4.0.12",
+    "astro": "^5.4.2",
+    "tailwindcss": "^4.0.12"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "prettier": "^3.5.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^5.8.2"
+  }
+}

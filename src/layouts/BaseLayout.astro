@@ -1,0 +1,29 @@
+---
+import { SITES, canonicalUrl, siteFor } from '../config/sites';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const site = SITES[siteFor(Astro.url.pathname)];
+const { title, description = 'LTL, truckload and cross-border freight across Canada and the United States.' } = Astro.props;
+const pageTitle = title ? `${title} | ${site.title}` : site.title;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl(Astro.url.pathname)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
