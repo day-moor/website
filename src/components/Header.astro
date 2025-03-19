@@ -1,0 +1,26 @@
+---
+import { PRODUCT_LINKS } from '../config/sites';
+
+const nav = [
+  { href: '/about/', label: 'About' },
+  { href: 'https://careers.daymoor.com/', label: 'Careers' },
+  { href: 'https://newsroom.daymoor.com/', label: 'Newsroom' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<header class="border-b border-harbor-100 bg-white">
+  <div class="container-page flex items-center justify-between py-4">
+    <a href="https://www.daymoor.com/" class="flex items-center gap-2 no-underline">
+      <img src="/favicon.svg" alt="" width="32" height="32" />
+      <span class="font-display text-xl font-semibold text-harbor-900">Daymoor Freight</span>
+    </a>
+    <nav aria-label="Main" class="hidden gap-6 md:flex">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="flex gap-3 text-sm">
+      <a href={PRODUCT_LINKS.track} class="rounded bg-harbor-900 px-3 py-2 text-white no-underline">Track a shipment</a>
+      <a href={PRODUCT_LINKS.partners} class="rounded border border-harbor-900 px-3 py-2 no-underline">Partner sign in</a>
+    </div>
+  </div>
+</header>

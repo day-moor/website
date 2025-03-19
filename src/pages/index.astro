@@ -1,8 +1,74 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRODUCT_LINKS } from '../config/sites';
+
+const services = [
+  {
+    name: 'LTL',
+    text: 'Next-day and two-day less-than-truckload service across Ontario, Quebec and the US Midwest, with pallet-level tracking in Daymoor Track.',
+  },
+  {
+    name: 'Truckload',
+    text: 'Dry van and temperature-controlled truckload capacity from our own fleet and vetted carrier partners.',
+  },
+  {
+    name: 'Cross-border',
+    text: 'Customs brokerage and bonded freight through Laredo and the Ontario crossings, with documents in one place.',
+  },
+  {
+    name: 'Warehousing',
+    text: 'Cross-dock and short-term storage at our Hamilton and Columbus terminals.',
+  },
+];
+
+const stats = [
+  { value: '1987', label: 'moving freight since' },
+  { value: '650', label: 'people across four terminals' },
+  { value: '4', label: 'terminals in Canada and the US' },
+];
 ---
 
-<BaseLayout>
-  <h1>Daymoor Freight</h1>
-  <p>LTL, truckload and cross-border freight since 1987. Our new site is on its way.</p>
+<BaseLayout description="Daymoor Freight moves LTL, truckload and cross-border freight across Canada and the United States.">
+  <section class="bg-harbor-900 text-white">
+    <div class="container-page py-20">
+      <p class="text-signal-500 font-semibold uppercase tracking-wide">Hamilton · Toronto · Columbus · Laredo</p>
+      <h1 class="mt-4 max-w-3xl text-5xl text-white">Freight that shows up when we said it would.</h1>
+      <p class="mt-6 max-w-2xl text-lg text-harbor-100">
+        Family-founded in Hamilton, Daymoor Freight now runs LTL, truckload and cross-border service across
+        Canada and the United States.
+      </p>
+      <div class="mt-8 flex gap-4">
+        <a href="/contact/" class="rounded bg-signal-500 px-5 py-3 font-semibold text-harbor-950 no-underline">Get a quote</a>
+        <a href={PRODUCT_LINKS.track} class="rounded border border-white px-5 py-3 text-white no-underline">Track a shipment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page grid gap-8 py-16 md:grid-cols-4">
+    {services.map((service) => (
+      <article>
+        <h2 class="text-2xl">{service.name}</h2>
+        <p class="mt-2">{service.text}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="bg-harbor-100">
+    <div class="container-page grid gap-8 py-12 md:grid-cols-3">
+      {stats.map((stat) => (
+        <div>
+          <p class="font-display text-4xl text-harbor-900">{stat.value}</p>
+          <p>{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-page py-16">
+    <h2 class="text-3xl">Build on Daymoor</h2>
+    <p class="mt-4 max-w-2xl">
+      Book shipments, pull documents and get status webhooks from your own systems with the Daymoor Connect API.
+      Docs, sandbox keys and SDKs are on the <a href={PRODUCT_LINKS.developers}>developer portal</a>.
+    </p>
+  </section>
 </BaseLayout>

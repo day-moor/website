@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-harbor-950: #0a1c2e;
+  --color-harbor-900: #0f2a44;
+  --color-harbor-700: #1d4a73;
+  --color-harbor-100: #e4edf6;
+  --color-signal-500: #f2b134;
+  --color-signal-600: #d8961a;
+  --color-asphalt-700: #3b4148;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Inter', ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-white text-asphalt-700 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-harbor-900 tracking-tight;
+  }
+  a {
+    @apply text-harbor-700 underline-offset-4 hover:underline;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto max-w-6xl px-6;
+}

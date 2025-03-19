@@ -1,0 +1,40 @@
+---
+import { PRODUCT_LINKS } from '../config/sites';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-harbor-950 text-harbor-100">
+  <div class="container-page grid gap-8 py-12 md:grid-cols-4">
+    <div>
+      <p class="font-display text-lg text-white">Daymoor Freight</p>
+      <p class="mt-2 text-sm">LTL, truckload and cross-border freight from Hamilton, Toronto, Columbus and Laredo since 1987.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Customers</p>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li><a class="text-harbor-100" href={PRODUCT_LINKS.track}>Daymoor Track</a></li>
+        <li><a class="text-harbor-100" href={PRODUCT_LINKS.developers}>Connect API for developers</a></li>
+        <li><a class="text-harbor-100" href="/contact/">Request a quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Company</p>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li><a class="text-harbor-100" href="/about/">About</a></li>
+        <li><a class="text-harbor-100" href="https://careers.daymoor.com/">Careers</a></li>
+        <li><a class="text-harbor-100" href="https://newsroom.daymoor.com/">Newsroom</a></li>
+        <li><a class="text-harbor-100" href={PRODUCT_LINKS.partners}>Carrier and broker partners</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Trust</p>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li><a class="text-harbor-100" href="https://trust.daymoor.com/">Trust center</a></li>
+        <li><a class="text-harbor-100" href="https://trust.daymoor.com/security/">Report a vulnerability</a></li>
+        <li><a class="text-harbor-100" href="mailto:privacy@daymoor.com">privacy@daymoor.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="container-page pb-8 text-xs">© {year} Daymoor Freight Inc. · Hamilton, Ontario</p>
+</footer>
