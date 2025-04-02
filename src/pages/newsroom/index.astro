@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPressReleases } from '../../lib/contentful';
+
+const releases = await getPressReleases();
+const dateFormat = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long' });
+---
+
+<BaseLayout title="Newsroom" description="News and press releases from Daymoor Freight.">
+  <section class="container-page py-16">
+    <h1 class="text-5xl">Newsroom</h1>
+    <p class="mt-4">Media enquiries: <a href="mailto:press@daymoor.com">press@daymoor.com</a></p>
+    <ul class="mt-10 divide-y">
+      {releases.map((release) => (
+        <li class="py-6">
+          <p class="text-sm">{dateFormat.format(new Date(release.publishedAt))}</p>
+          <a href={`/newsroom/${release.slug}/`} class="font-display text-2xl">{release.title}</a>
+          <p class="mt-2">{release.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPressReleases } from '../../lib/contentful';
+
+export async function getStaticPaths() {
+  const releases = await getPressReleases(200);
+  return releases.map((release) => ({ params: { slug: release.slug }, props: { release } }));
+}
+
+const { release } = Astro.props;
+const published = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long' }).format(new Date(release.publishedAt));
+---
+
+<BaseLayout title={release.title} description={release.summary}>
+  <article class="container-page max-w-3xl py-16">
+    <p class="text-sm">Hamilton, Ontario · {published}</p>
+    <h1 class="mt-2 text-4xl">{release.title}</h1>
+    <div class="prose mt-8 whitespace-pre-line">{release.body}</div>
+    <p class="mt-12 border-t pt-6 text-sm">
+      Media contact: {release.contact ?? 'press@daymoor.com'}
+    </p>
+  </article>
+</BaseLayout>
