@@ -1,0 +1,33 @@
+---
+import { analytics, GTM_ID } from '../config/analytics';
+
+const { googleAnalytics, hubspot } = analytics;
+---
+
+<!-- Google Tag Manager -->
+<script is:inline define:vars={{ gtmId: GTM_ID }}>
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', gtmId);
+</script>
+
+<!-- GA4 (also configured in GTM; direct tag kept for the careers funnel) -->
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalytics.measurementId}`}></script>
+<script is:inline define:vars={{ measurementId: googleAnalytics.measurementId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', measurementId, { anonymize_ip: true });
+</script>
+
+<!-- HubSpot tracking -->
+<script is:inline id="hs-script-loader" async defer src={`https://js.hs-scripts.com/${hubspot.portalId}.js`}></script>

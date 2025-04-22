@@ -1,0 +1,21 @@
+---
+import { analytics } from '../config/analytics';
+
+interface Props {
+  formId?: string;
+  target?: string;
+}
+
+const { formId = analytics.hubspot.forms.contactSales, target = 'hubspot-form' } = Astro.props;
+const { portalId, region } = analytics.hubspot;
+---
+
+<div id={target} class="min-h-64"></div>
+<noscript>
+  <p>Our contact form needs JavaScript. You can also email <a href="mailto:partners@daymoor.com">partners@daymoor.com</a>.</p>
+</noscript>
+<script is:inline src="https://js.hsforms.net/forms/embed/v2.js" charset="utf-8"></script>
+<script is:inline define:vars={{ portalId, region, formId, target }}>
+  window.hbspt &&
+    window.hbspt.forms.create({ region, portalId, formId, target: '#' + target });
+</script>
