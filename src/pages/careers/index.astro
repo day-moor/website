@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobList from '../../components/JobList.astro';
+
+const values = [
+  { title: 'Drivers home on time', text: 'We plan routes around people, not the other way round.' },
+  { title: 'Build what you run', text: 'Engineers own their services in production, with sane on-call.' },
+  { title: 'Grow here', text: 'Most of our terminal managers started on the dock.' },
+];
+---
+
+<BaseLayout title="Careers" description="Join Daymoor Freight in Hamilton, Toronto, Columbus or Laredo.">
+  <section class="bg-harbor-900 text-white">
+    <div class="container-page py-16">
+      <h1 class="text-5xl text-white">Work at Daymoor Freight</h1>
+      <p class="mt-6 max-w-2xl text-lg text-harbor-100">
+        Drivers, dock crews, dispatchers, customs specialists and engineers. We are hiring across all four of our
+        locations, and our technology team in Toronto is growing in 2027.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page grid gap-8 py-12 md:grid-cols-3">
+    {values.map((value) => (
+      <article>
+        <h2 class="text-2xl">{value.title}</h2>
+        <p class="mt-2">{value.text}</p>
+      </article>
+    ))}
+  </section>
+
+  <JobList />
+
+  <section class="container-page pb-12 text-sm">
+    <p>
+      Questions about a role or an accommodation during hiring? Our talent acquisition team, led by Nadia Haddad,
+      answers at <a href="mailto:careers@daymoor.com">careers@daymoor.com</a>.
+    </p>
+  </section>
+</BaseLayout>

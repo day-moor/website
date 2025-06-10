@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const leadership = [
+  { name: 'Elena Varga', title: 'Chief Executive Officer' },
+  { name: 'Colin Ashford', title: 'Chief Operating Officer' },
+  { name: 'Rajiv Menon', title: 'Chief Financial Officer' },
+  { name: 'Priya Natarajan', title: 'Chief Technology Officer' },
+];
+
+const offices = [
+  { city: 'Hamilton, Ontario', role: 'Headquarters and main yard' },
+  { city: 'Toronto, Ontario', role: 'Technology office' },
+  { city: 'Columbus, Ohio', role: 'US operations terminal' },
+  { city: 'Laredo, Texas', role: 'Cross-border brokerage' },
+];
+---
+
+<BaseLayout title="About" description="Daymoor Freight has moved freight out of Hamilton, Ontario since 1987.">
+  <section class="container-page py-16">
+    <h1 class="text-5xl">About Daymoor Freight</h1>
+    <p class="mt-6 max-w-3xl text-lg">
+      Daymoor Freight Inc. started in 1987 with three trucks and a yard in Hamilton. Today about 650 people run
+      our terminals, our fleet and the software behind them: Daymoor Track for customers, the Partner Portal for
+      carriers and brokers, and the Connect API for developers.
+    </p>
+
+    <h2 class="mt-12 text-3xl">Leadership</h2>
+    <ul class="mt-6 grid gap-6 md:grid-cols-4">
+      {leadership.map((person) => (
+        <li>
+          <p class="font-semibold text-harbor-900">{person.name}</p>
+          <p class="text-sm">{person.title}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-12 text-3xl">Where we are</h2>
+    <ul class="mt-6 grid gap-6 md:grid-cols-4">
+      {offices.map((office) => (
+        <li>
+          <p class="font-semibold text-harbor-900">{office.city}</p>
+          <p class="text-sm">{office.role}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
