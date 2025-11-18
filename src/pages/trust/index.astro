@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Trust center" description="Security, privacy and compliance at Daymoor Freight.">
+  <section class="container-page py-16">
+    <h1 class="text-5xl">Trust center</h1>
+    <p class="mt-6 max-w-3xl text-lg">
+      Shippers trust us with their freight and their data. This page explains how we protect both and how to reach
+      our security team, led by Sofia Brennan, Head of Security.
+    </p>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-3">
+      <article>
+        <h2 class="text-2xl">Report a vulnerability</h2>
+        <p class="mt-2">
+          Email <a href="mailto:security@daymoor.com">security@daymoor.com</a>. Our disclosure policy and safe harbor
+          terms are on the <a href="https://trust.daymoor.com/security/">security page</a>, and our
+          <a href="/.well-known/security.txt">security.txt</a> lists current contacts.
+        </p>
+      </article>
+      <article>
+        <h2 class="text-2xl">Privacy</h2>
+        <p class="mt-2">
+          Questions about personal information we hold, or a request under PIPEDA or a US state privacy law:
+          <a href="mailto:privacy@daymoor.com">privacy@daymoor.com</a>.
+        </p>
+      </article>
+      <article>
+        <h2 class="text-2xl">Compliance</h2>
+        <p class="mt-2">
+          Daymoor Track and the Connect API are covered by our SOC 2 Type II report. Customers can request it
+          through their account manager under NDA.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
