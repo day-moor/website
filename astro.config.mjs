@@ -10,6 +10,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+    assetsPrefix: 'https://cdn.daymoor.com',
   },
   integrations: [
     sitemap({
