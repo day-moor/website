@@ -1,5 +1,5 @@
 ---
-import { PRODUCT_LINKS } from '../config/sites';
+import { PRODUCT_LINKS, RELATED_SITES } from '../config/sites';
 
 const year = new Date().getFullYear();
 ---
@@ -15,6 +15,8 @@ const year = new Date().getFullYear();
       <ul class="mt-2 space-y-1 text-sm">
         <li><a class="text-harbor-100" href={PRODUCT_LINKS.track}>Daymoor Track</a></li>
         <li><a class="text-harbor-100" href={PRODUCT_LINKS.developers}>Connect API for developers</a></li>
+        <li><a class="text-harbor-100" href={PRODUCT_LINKS.quote}>Instant LTL quote</a></li>
+        <li><a class="text-harbor-100" href={RELATED_SITES.helpCentre}>Help centre</a></li>
         <li><a class="text-harbor-100" href="/contact/">Request a quote</a></li>
       </ul>
     </div>
@@ -25,6 +27,8 @@ const year = new Date().getFullYear();
         <li><a class="text-harbor-100" href="https://careers.daymoor.com/">Careers</a></li>
         <li><a class="text-harbor-100" href="https://newsroom.daymoor.com/">Newsroom</a></li>
         <li><a class="text-harbor-100" href={PRODUCT_LINKS.partners}>Carrier and broker partners</a></li>
+        <li><a class="text-harbor-100" href={RELATED_SITES.engineeringBlog}>Engineering blog</a></li>
+        <li><a class="text-harbor-100" href={RELATED_SITES.people}>Employee sign-in</a></li>
       </ul>
     </div>
     <div>

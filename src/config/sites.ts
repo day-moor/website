@@ -40,6 +40,15 @@ export const PRODUCT_LINKS = {
   track: 'https://portal.daymoor.app',
   partners: 'https://partners.daymoor.com',
   developers: 'https://developer.daymoor.dev',
+  quote: 'https://quote.daymoor.com',
+} as const;
+
+/** Sites built elsewhere that the footer links to (not part of this Astro build). */
+export const RELATED_SITES = {
+  helpCentre: 'https://support.daymoor.com/hc/en-us',
+  engineeringBlog: 'https://insights.daymoor.com',
+  /** Employee self-service (payroll, time off). Staff only; sign-in hands off to the HR system. */
+  people: 'https://people.daymoor.com',
 } as const;
 
 export function siteFor(pathname: string): SiteKey {
